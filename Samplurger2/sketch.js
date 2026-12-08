@@ -215,10 +215,10 @@ function drawBursts(r, k) {
 
 // who I am: a border round the screen in players colour, and title 
 function drawWhoIAm(k) {
-  noFill();
-  stroke(me.hue, 70, 100);
-  strokeWeight(12 * k);
-  rect(0, 0, width, height);
+  // noFill();
+  // stroke(me.hue, 70, 100);
+  // strokeWeight(12 * k);
+  // rect(0, 0, width, height);
   
   //Title
   noStroke();
