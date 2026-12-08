@@ -119,16 +119,12 @@ function draw() {
   }
 
   // LANDSCAPE MODE: two numbers from -1 to 1, in steps of 0.05
-  if (ButtonTapped && gotTilt) {
+  if (gotTilt) {
     me.x = round(constrain(rotationX / 30, -1, 1) * 20) / 20;   // left and right
     me.y = round(constrain(rotationY / 30, -1, 1) * 20) / 20;   // towards you and away
-    tick.rate(speed);
-    tick.amp(volume, 0.05);
   } else {
     me.x = round(constrain(map(mouseX, 0, width, -1, 1), -1, 1) * 20) / 20;
     me.y = round(constrain(map(mouseY, 0, height, -1, 1), -1, 1) * 20) / 20;
-    tick.rate(speed);
-    tick.amp(volume, 0.05);
   }
 
   // Grid/Lines - where the finger is, or was last
