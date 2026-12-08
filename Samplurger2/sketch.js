@@ -159,7 +159,7 @@ function draw() {
     const py = height / 2 + person.y * r;
     noStroke();
     fill(person.hue, 70, 100);
-    image(Dude, width / 2.5 + me.x * r, height / 3 + me.y * r, d + 80 * k);
+    image(Dude, width / 2.4 + me.x * r, height / 2.2 + me.y * r, d + 80 * k);
     fill(0, 0, 100);
     text(person.name, px, py - d / 2 - 4 * k);
   }
