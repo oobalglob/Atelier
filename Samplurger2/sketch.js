@@ -7,7 +7,7 @@ const ROOM = 'a1-lagoon';    // Host room
 const MY_NAME = '';      // Characters name
 const sprites = [];
 
-const ANIMALS = ['Simba', 'Shadow', 'Frank', 'Paul', 'Coco', 'Scooby'];
+const PETS = ['Simba', 'Shadow', 'Frank', 'Paul', 'Coco', 'Scooby'];
 
 function userSetupComplete() {
   ButtonTapped = true;
@@ -22,7 +22,6 @@ let tick;
 let looping = false;
 let speed = 1;      
 let volume = 0.8;   
-let VHS;
 let x;
 let y;
 let gotTilt = false;
@@ -57,18 +56,15 @@ function Sprite(sheet, x, y, scl){
 async function setup() {
   createCanvas(windowWidth, windowHeight);
 
-  dude = await loadImage("assets/dude.png");
-  shadow =  await loadImage("assets/Shadow.png");
+  Dude = await loadImage("assets/Dude.png");
+  Shadow =  await loadImage("assets/Shadow.png");
   GloopFrame = await loadImage("assets/GloopFrame.png");
- 
-  enableSoundTap('Tap to hear magic');
-  tick = await loadSound(SomeoneGreatFile);
 
   lockGestures();
-  sprites.push(new Sprite(shadow, 0, 300, 1) );
-  sprites.push(new Sprite(shadow, 0, 300, 1) );
-  sprites.push(new Sprite(shadow, 0, 300, 1) );
-  sprites.push(new Sprite(shadow, 0, 300, 1) );
+  sprites.push(new Sprite(Shadow, 0, 300, 1) );
+  sprites.push(new Sprite(Shadow, 0, 300, 1) );
+  sprites.push(new Sprite(Shadow, 0, 300, 1) );
+  sprites.push(new Sprite(Shadow, 0, 300, 1) );
   
   angleMode(DEGREES);
   textFont('system-ui');
@@ -77,14 +73,24 @@ async function setup() {
     room: ROOM,
     app: 'Samplurger',
     // a word, a number set once, and two numbers that change. Add more names here
-    me: { name: MY_NAME || random(ANIMALS), hue: floor(random(360)), x: 0, y: 0 }
+    me: { name: MY_NAME || random(PETS), hue: floor(random(360)), x: 0, y: 0 }
   });
 
-  enablePermissionsTap(['gyro', 'sound', 'share'], 'Tap to join');   // tilt and sound before the room
+  enableSoundTap('Tap to hear magic');
+  enablePermissionsTap(['gyro', 'sound', 'share'], 'Tap to join! Rotate your phone to landscape');
+  tick = await loadSound(SomeoneGreatFile);   // tilt and sound before the room
+
   showDesktopQr();
 
   osc = new p5.Oscillator(330, 'triangle');
   osc.amp(0);
+}
+
+// Draw function for whole game
+function draw() {
+  if (ButtonTapped) {
+    draw();
+  } 
 }
 
 // the tap has turned the sound on, so the oscillator can start (silent)
@@ -105,20 +111,24 @@ function draw() {
   }
 
   // Read mouse/finger input 
-  if (ButtonTapped && mouseIsPressed) {
-    speed = map(mouseX, 0, width, slowest, fastest, true);
+  if (ButtonTapped && gotTilt) {
+    speed = map(roX, 0, width, slowest, fastest, true);
     volume = map(mouseY, height, 70, 0, 1, true);
     tick.rate(speed);
     tick.amp(volume, 0.05);
   }
 
-  // two numbers from -1 to 1, in steps of 0.05
-  if (gotTilt) {
+  // LANDSCAPE MODE: two numbers from -1 to 1, in steps of 0.05
+  if (ButtonTapped && gotTilt) {
     me.x = round(constrain(rotationX / 30, -1, 1) * 20) / 20;   // left and right
     me.y = round(constrain(rotationY / 30, -1, 1) * 20) / 20;   // towards you and away
+    tick.rate(speed);
+    tick.amp(volume, 0.05);
   } else {
     me.x = round(constrain(map(mouseX, 0, width, -1, 1), -1, 1) * 20) / 20;
     me.y = round(constrain(map(mouseY, 0, height, -1, 1), -1, 1) * 20) / 20;
+    tick.rate(speed);
+    tick.amp(volume, 0.05);
   }
 
   // Grid/Lines - where the finger is, or was last
@@ -127,8 +137,8 @@ function draw() {
 
   // UI
   image(GloopFrame, 0, 1, windowWidth, windowHeight) //frame around the game
-  sprites[1].spriteX = x - (shadow.width/4);
-  sprites[1].spriteY = y - (shadow.height/2);
+  sprites[1].spriteX = x - (Shadow.width/4);
+  sprites[1].spriteY = y - (Shadow.height/2);
   sprites[1].draw(); //Shadow
 
   // the field
@@ -149,16 +159,10 @@ function draw() {
     const py = height / 2 + person.y * r;
     noStroke();
     fill(person.hue, 70, 100);
-    image(dude, width / 2.5 + me.x * r, height / 3 + me.y * r, d + 80 * k);
+    image(Dude, width / 2.5 + me.x * r, height / 3 + me.y * r, d + 80 * k);
     fill(0, 0, 100);
     text(person.name, px, py - d / 2 - 4 * k);
   }
-
-  // a ring round my own dot
-  // noFill();
-  // stroke(me.hue, 70, 100);
-  // strokeWeight(3 * k);
-  // circle(width / 2 + me.x * r, height / 2 + me.y * r, d + 16 * k);
 
   checkTouches(everyone, d / r);
   drawBursts(r, k);
@@ -213,12 +217,14 @@ function drawBursts(r, k) {
   bursts = bursts.filter(function (b) { return millis() - b.born < 500; });
 }
 
-// who I am: a border round the screen in my colour, and my name at the top
+// who I am: a border round the screen in players colour, and title 
 function drawWhoIAm(k) {
-  noFill();
-  stroke(me.hue, 70, 100);
-  strokeWeight(12 * k);
-  rect(0, 0, width, height);
+  // noFill();
+  // stroke(me.hue, 70, 100);
+  // strokeWeight(12 * k);
+  // rect(0, 0, width, height);
+  
+  //Title
   noStroke();
   fill(280, 100, 90);
   textAlign(CENTER, CENTER);
