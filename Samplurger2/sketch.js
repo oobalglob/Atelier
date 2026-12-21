@@ -101,7 +101,7 @@ function draw() {
 
   // Read mouse/finger input 
   if (ButtonTapped && gotTilt) {
-    speed = map(X, 0, width, slowest, fastest, true);
+    speed = map(-30, 0, 30, slowest, fastest, true);
     volume = map(mouseY, height, 70, 0, 1, true);
     tick.rate(speed);
     tick.amp(volume, 0.05);
