@@ -11,6 +11,7 @@ const PETS = ['Simba', 'Shadow', 'Frank', 'Paul', 'Coco', 'Scooby'];
 
 function userSetupComplete() {
   ButtonTapped = true;
+  osc.start();
 }
 
 // Let statements
@@ -56,7 +57,7 @@ function Sprite(sheet, x, y, scl){
 async function setup() {
   createCanvas(windowWidth, windowHeight);
 
-  Dude = await loadImage("assets/Dude.png");
+  Dude = await loadImage("assets/dude.png");
   Shadow =  await loadImage("assets/Shadow.png");
   GloopFrame = await loadImage("assets/GloopFrame.png");
 
@@ -84,18 +85,6 @@ async function setup() {
 
   osc = new p5.Oscillator(330, 'triangle');
   osc.amp(0);
-}
-
-// Draw function for whole game
-function draw() {
-  if (ButtonTapped) {
-    draw();
-  } 
-}
-
-// the tap has turned the sound on, so the oscillator can start (silent)
-function userSetupComplete() {
-  osc.start();
 }
 
 function draw() {
