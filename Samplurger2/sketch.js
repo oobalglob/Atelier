@@ -140,11 +140,11 @@ function draw() {
   textAlign(CENTER, BOTTOM);
   textSize(16 * k);
   for (const person of everyone) {
-    const px = width / 2 + person.x * r;
-    const py = height / 2 + person.y * r;
+    const px = width / 1.7 + person.x * r;
+    const py = height / 1.9 + person.y * r;
     noStroke();
     fill(person.hue, 70, 100);
-    image(Dude, width / 2.4 + me.x * r, height / 2.2 + me.y * r, d + 80 * k);
+    image(Dude, width / 2 + person.x * r, height / 2 + person.y * r, d + 80 * k);
     fill(0, 0, 100);
     text(person.name, px, py - d / 2 - 4 * k);
   }
