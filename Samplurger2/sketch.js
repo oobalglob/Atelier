@@ -195,9 +195,9 @@ function drawBursts(r, k) {
   for (const b of bursts) {
     const age = (millis() - b.born) / 500;
     stroke(b.hues[0], 70, 100, 1 - age);
-    circle(width / 2 + b.x * r, height / 2 + b.y * r, age * r * 0.6);
+    circle(width / 1.7 + b.x * r, height / 1.9 + b.y * r, age * r * 0.6);
     stroke(b.hues[1], 70, 100, 1 - age);
-    circle(width / 2 + b.x * r, height / 2 + b.y * r, age * r * 0.9);
+    circle(width / 1.7 + b.x * r, height / 1.9 + b.y * r, age * r * 0.9);
   }
   bursts = bursts.filter(function (b) { return millis() - b.born < 500; });
 }
